@@ -1,0 +1,27 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: 127.0.0.1
+  username: postgres
+  password: <%= ENV['OVERRIDE_DB_PASS'] || 'admin' %>
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: <%= ENV['DATABASE_URL'] || 'sunroofer_development' %>
+  
+# Warning: The database defined as "test" will be erased and
+# re-generated from your development database when you run "rake".
+# Do not set this db to the same as development or production.
+test:
+  <<: *default
+  database: <%= ENV['DATABASE_URL'] || 'sunroofer_test' %>
+
+production:
+  <<: *default
+  database: <%= ENV['DATABASE_URL'] || 'sunroofer_production' %>
+
+# be rails g scaffold Building roof_set:references name:string slug:string description:text district:string address:string city:string state:string zipcode:string latitude:float longitude:float roof_sq_feet:integer sunlight_hours:integer utility:string
+
+# be rails g scaffold RoofSet name:string slug:string description:text
+
